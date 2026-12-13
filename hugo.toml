@@ -3,11 +3,14 @@ languageCode = 'en-us'
 title = "Marina's HAI Recipes"
 theme = 'PaperMod'
 
+[frontmatter]
+  date = ["publishDate", "date", "lastmod"]
+
 [params]
   env = "production"
   author = "Marina"
   description = "Exploring Human-AI Interaction."
-  mainSections = ["posts"]
+  mainSections = ["posts", "notes", "report"]
   ShowReadingTime = true
   ShowCodeCopyButtons = true
   ShowBreadCrumbs = true
@@ -48,6 +51,11 @@ theme = 'PaperMod'
     name = "Notes"
     pageRef = "/notes"
     weight = 20
+
+  [[menus.main]]
+    name = "Report"
+    pageRef = "/report"
+    weight = 25
 
   [[menus.main]]
     name = "Search"
