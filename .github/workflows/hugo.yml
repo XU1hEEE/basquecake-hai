@@ -27,7 +27,7 @@ jobs:
           extended: true
 
       - name: Build with Hugo
-        run: hugo --minify --baseURL "https://xu1heee.github.io/basquecake-hai/"
+        run: hugo --minify --baseURL "https://marinaxu.dev/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
