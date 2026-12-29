@@ -1,0 +1,20 @@
+{{- /* Title, date and topics for each piece. Expects "pages" and the heading "level". */ -}}
+{{- $tag := printf "h%d" (.level | default 2) }}
+<ol class="piece-list">
+  {{- range .pages }}
+  <li>
+    {{ printf "<%s>" $tag | safeHTML }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ printf "</%s>" $tag | safeHTML }}
+    {{- $topics := .GetTerms "tags" }}
+    {{- if or (not .Date.IsZero) $topics }}
+    <p class="piece-meta">
+      {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{- end }}
+      {{- with $topics }}
+      <span>on {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</span>
+      {{- end }}
+    </p>
+    {{- end }}
+  </li>
+  {{- end }}
+</ol>

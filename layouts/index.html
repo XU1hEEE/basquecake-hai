@@ -17,19 +17,7 @@
 <div class="home-lists">
   <section aria-labelledby="writing-title">
     <h2 id="writing-title">Latest writing</h2>
-    <ol class="home-writing">
-      {{- range first 8 $writing }}
-      <li>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="home-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-          {{- with .GetTerms "tags" }}
-          <span>on {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</span>
-          {{- end }}
-        </p>
-      </li>
-      {{- end }}
-    </ol>
+    {{ partial "piece_list.html" (dict "pages" (first 8 $writing) "level" 3) }}
     {{- if gt (len $writing) 8 }}
     <p class="home-more"><a href="{{ "posts/" | relURL }}">See all blog posts</a></p>
     {{- end }}

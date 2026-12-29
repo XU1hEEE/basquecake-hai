@@ -1,0 +1,28 @@
+{{- /* Blog, Notes, Report and topic pages. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . | markdownify }}</div>
+  {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content page-intro">{{ . }}</div>
+{{- end }}
+
+{{- $paginator := .Paginate (union .RegularPages .Sections) }}
+{{ partial "piece_list.html" (dict "pages" $paginator.Pages "level" 2) }}
+
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="pagination" aria-label="More pages">
+  {{- if $paginator.HasPrev }}
+  <a class="prev" href="{{ $paginator.Prev.URL }}">« {{ i18n "prev_page" }}</a>
+  {{- end }}
+  {{- if $paginator.HasNext }}
+  <a class="next" href="{{ $paginator.Next.URL }}">{{ i18n "next_page" }} »</a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}

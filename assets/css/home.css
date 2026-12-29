@@ -1,67 +1,4 @@
-/* Homepage only. Uses the site's blues from extended/premium.css. */
-
-@font-face {
-  font-family: "Albert Sans";
-  src: url("/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-:root {
-  --page: #f8faff;
-  --line: #b4c5e6;
-  --rule: #dce5f5;
-  --piece: #7fb2f5;
-}
-
-/* The theme's own dark colours are more specific, so the blues are set again here. */
-:root[data-theme="dark"] {
-  --page: #0a1020;
-  --theme: #0a1020;
-  --primary: #eaf1ff;
-  --secondary: #9fb0cf;
-  --line: #3a4f7c;
-  --rule: #1d2a48;
-  --piece: #3f78c9;
-}
-
-body.list,
-[data-theme="dark"] body.list {
-  background: var(--page);
-  color: var(--primary);
-  font-family: "Albert Sans", system-ui, sans-serif;
-}
-
-.header,
-html[data-theme="dark"] .header {
-  background: var(--page);
-  border-bottom-color: var(--rule);
-  backdrop-filter: none;
-}
-
-/* Line the header up with the page. Menu links have 16px of side padding. */
-.nav {
-  padding-inline: 24px;
-}
-
-.logo {
-  margin-inline: 0;
-}
-
-#menu {
-  margin-inline: -16px;
-}
-
-.main {
-  max-width: 1120px;
-  padding: 0 24px;
-}
-
-.main a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
+/* Homepage only. Colours, type, header and the piece list are in extended/premium.css. */
 
 /* ---------- Introduction ---------- */
 
@@ -165,7 +102,7 @@ html[data-theme="dark"] .header {
   font-weight: 600;
   text-anchor: middle;
   paint-order: stroke;
-  stroke: var(--page);
+  stroke: var(--theme);
   stroke-width: 6px;
   stroke-linejoin: round;
 }
@@ -203,14 +140,14 @@ html[data-theme="dark"] .header {
   transform: translateX(-50%);
   border-radius: 6px;
   background: var(--primary);
-  color: var(--page);
+  color: var(--theme);
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.35;
   pointer-events: none;
 }
 
-/* ---------- Writing and notes ---------- */
+/* ---------- Writing and news ---------- */
 
 .home-lists {
   display: grid;
@@ -219,40 +156,14 @@ html[data-theme="dark"] .header {
   padding: 64px 0 72px;
 }
 
-.home-writing,
+.home-lists .piece-list,
 .home-news {
   margin: 8px 0 0;
+}
+
+.home-news {
   padding: 0;
   list-style: none;
-}
-
-.home-writing li {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.home-writing li:last-child {
-  border-bottom: 0;
-}
-
-.home-writing h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.home-writing h3 a:hover,
-.home-meta a:hover {
-  color: var(--accent);
-}
-
-.home-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 14px;
-  margin-top: 4px;
-  color: var(--secondary);
-  font-size: 0.95rem;
 }
 
 /* With no news yet, the writing takes the full width. */
