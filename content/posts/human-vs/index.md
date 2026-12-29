@@ -2,6 +2,7 @@
 date = '2026-04-02T19:24:03-07:00'
 draft = false
 title = 'When AI Makes Work Easier, Does It Also Make Waste Easier?'
+tags = ['Human-AI collaboration', 'Human and machine thinking']
 +++
 
 This quarter, I enrolled in an interesting course called [**Human Factors in Arti–cial Intelligence (ECE 209AS)**](https://docs.google.com/spreadsheets/d/1EPz30ZUIgdEZhgZbZs4WsEvTqstY9_ljpiD0pX9Juh4/edit?gid=0#gid=0). 

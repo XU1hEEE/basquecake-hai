@@ -2,6 +2,7 @@
 date = '2026-10-11'
 draft = false
 title = 'From Generative AI to Selective AI'
+tags = ['Generative AI', 'Human-AI collaboration']
 +++
 
 I grew up in a city small enough that the opening of the first public library felt like a major event.

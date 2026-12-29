@@ -2,6 +2,7 @@
 date = '2026-04-15T10:01:52-08:00'
 draft = false
 title = 'L3: Data Collection & Annotation'
+tags = ['Data and visualization', 'Fairness and ethics']
 +++
 
 ## Data-driven AI as a "Black Box"

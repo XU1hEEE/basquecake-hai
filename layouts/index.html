@@ -1,0 +1,56 @@
+{{- define "main" }}
+{{- $all := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $all = where $all "Params.hiddenInHomeList" "!=" "true" }}
+{{- $writing := (where $all "Section" "!=" "notes").ByDate.Reverse }}
+
+<section class="home-intro">
+  <h1>{{ site.Params.homeInfoParams.Headline }}</h1>
+  <ul class="home-contact">
+    {{- range site.Params.socialIcons }}
+    <li><a href="{{ replace .url "mailto: " "mailto:" }}" rel="me">{{ index (dict "email" "Email" "github" "GitHub" "linkedin" "LinkedIn") .name | default (title .name) }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+
+{{ partial "knowledge_map.html" . }}
+
+<div class="home-lists">
+  <section aria-labelledby="writing-title">
+    <h2 id="writing-title">Latest writing</h2>
+    <ol class="home-writing">
+      {{- range first 8 $writing }}
+      <li>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="home-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          {{- with .GetTerms "tags" }}
+          <span>on {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</span>
+          {{- end }}
+        </p>
+      </li>
+      {{- end }}
+    </ol>
+    {{- if gt (len $writing) 8 }}
+    <p class="home-more"><a href="{{ "posts/" | relURL }}">See all blog posts</a></p>
+    {{- end }}
+  </section>
+
+  {{- $news := slice }}
+  {{- range hugo.Data.news.items }}
+    {{- if or (not .draft) hugo.IsServer }}{{ $news = $news | append . }}{{ end }}
+  {{- end }}
+  {{- with $news }}
+  <section aria-labelledby="news-title">
+    <h2 id="news-title">{{ hugo.Data.news.title | default "News" }}</h2>
+    <ul class="home-news">
+      {{- range first 6 (sort . "date" "desc") }}
+      <li>
+        <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+        <p>{{ .text | markdownify }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{- end }}

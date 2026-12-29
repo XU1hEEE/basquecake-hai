@@ -1,0 +1,19 @@
+# News on the homepage. The newest 6 are shown.
+#
+# To add one, copy a block below and change the date and text.
+# Links work too: [my post](/posts/sel-ai/)
+# Add draft = true to see an entry only in your local preview, not on the live site.
+
+title = "Big news :)"
+
+[[items]]
+date = "2026-12-24"
+text = "Had Thai food for Christmas Eve! Santa and I are both delusional about our summer bodies and honestly I respect that for us. 🎄🍜"
+
+[[items]]
+date = "2026-11-28"
+text = "🏈 Went to UCLA vs. USC at the Rose Bowl and watched us get cooked 10–45. Our defense was literally just vibes. Still a Bruin though, I'm not a quitter. 💙💛"
+
+[[items]]
+date = "2026-11-21"
+text = "🎢 Pulled up to Universal Studios Hollywood to figure out where my Hogwarts letter is. Pretty sure the owl got stuck on the 405 and gave up."

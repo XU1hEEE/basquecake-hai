@@ -2,6 +2,7 @@
 date = '2026-04-01T10:01:52-08:00'
 draft = false
 title = 'L2: Human Intelligence vs. Artificial Intelligence'
+tags = ['Human and machine thinking']
 +++
 
 ## Introduction to Human Intelligence

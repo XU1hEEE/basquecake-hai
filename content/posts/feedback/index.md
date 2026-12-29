@@ -2,6 +2,7 @@
 date = '2026-03-08T20:26:39-07:00'
 draft = false
 title = 'Echoes in the Void: Overcoming Graduate School Isolation with the Power of AI Feedback'
+tags = ['Human-AI collaboration', 'Research workflows']
 +++
 
 Last Friday, I found myself sitting at the front of a crowded room during our engineering department’s graduate open house. I was invited to serve as a panelist, tasked with answering the eager, rapid-fire questions of prospective graduate students—both master's and PhD hopefuls. Looking out at them, I saw bright eyes filled with the promise of groundbreaking research, collaborative breakthroughs, and the excitement of pushing the boundaries of human knowledge.

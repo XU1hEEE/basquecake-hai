@@ -23,7 +23,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.156.0'  # Same as local. 0.173+ needs a PaperMod update first.
           extended: true
 
       - name: Build with Hugo

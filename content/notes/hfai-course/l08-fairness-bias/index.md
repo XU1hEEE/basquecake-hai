@@ -3,6 +3,7 @@
 date = '2026-06-02T10:01:52-08:00'
 draft = false
 title = 'L8: Fairness & Bias'
+tags = ['Fairness and ethics']
 +++
 
 ### Overview

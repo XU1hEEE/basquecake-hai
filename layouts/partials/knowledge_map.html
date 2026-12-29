@@ -1,0 +1,37 @@
+{{- /* Homepage map of topics (tags) and the pieces that use them. */ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- $pieces := slice }}
+{{- $names := newScratch }}
+{{- $counts := newScratch }}
+{{- range $page := $pages }}
+  {{- $ids := slice }}
+  {{- range $page.GetTerms "tags" }}
+    {{- $id := .RelPermalink }}
+    {{- $ids = $ids | append $id }}
+    {{- $names.Set $id .LinkTitle }}
+    {{- $counts.Add $id 1 }}
+  {{- end }}
+  {{- if $ids }}
+    {{- $pieces = $pieces | append (dict "title" $page.Title "url" $page.RelPermalink "topics" $ids) }}
+  {{- end }}
+{{- end }}
+{{- $topics := slice }}
+{{- range $id, $name := $names.Values }}
+  {{- $topics = $topics | append (dict "id" $id "name" $name "url" $id "count" ($counts.Get $id)) }}
+{{- end }}
+{{- if $topics }}
+<section class="knowledge-map" aria-labelledby="knowledge-map-title">
+  <h2 id="knowledge-map-title">What I'm writing about</h2>
+  <p class="knowledge-map-hint">Large dots are topics. Small dots are pieces, linked to the topics they cover.</p>
+  <ul class="knowledge-map-list">
+    {{- range $topics }}
+    <li><a href="{{ .url }}">{{ .name }} <span>({{ .count }})</span></a></li>
+    {{- end }}
+  </ul>
+  <div class="knowledge-map-canvas"></div>
+  <script type="application/json" id="knowledge-map-data">{{ dict "topics" $topics "pieces" $pieces | jsonify | safeJS }}</script>
+  {{- $js := resources.Get "js/knowledge-map/index.js" | js.Build (dict "minify" true "targetPath" "js/knowledge-map.js") | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</section>
+{{- end }}

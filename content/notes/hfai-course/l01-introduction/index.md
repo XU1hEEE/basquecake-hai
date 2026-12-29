@@ -2,6 +2,7 @@
 date = '2026-03-30T10:01:52-08:00'
 draft = false
 title = 'L1: Introduction to Artificial Intelligence'
+tags = ['Human and machine thinking']
 +++
 
 ### Defining AI

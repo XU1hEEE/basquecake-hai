@@ -2,6 +2,7 @@
 date = '2026-08-01T12:00:00-07:00'
 draft = false
 title = 'The Beginning of NoteNodes & P2KG'
+tags = ['Human-AI collaboration', 'Research workflows', 'Data and visualization']
 +++
 
 **My chat with ChatGPT 5.6:**

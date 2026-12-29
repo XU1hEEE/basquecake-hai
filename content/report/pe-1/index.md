@@ -2,6 +2,7 @@
 date = '2026-12-12T23:44:49-08:00'
 draft = false
 title = 'What Happens When AI Writes Its Own Prompts?'
+tags = ['Generative AI', 'Research workflows']
 description = 'Exploring automatic prompt enhancement for scientific image generation with Qwen'
 +++
 

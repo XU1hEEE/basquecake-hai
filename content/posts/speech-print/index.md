@@ -2,6 +2,7 @@
 date = '2025-11-28T11:24:07-08:00'
 draft = false
 title = 'The Digital Aesthetic: Why AI Should Sound Like an AI'
+tags = ['Generative AI', 'Fairness and ethics']
 +++
 
 

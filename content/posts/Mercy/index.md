@@ -2,6 +2,7 @@
 date = '2026-02-23T04:01:52-08:00'
 draft = false
 title = 'The Ghost in the Machine: Lessons from "Mercy" on Human-AI Interaction'
+tags = ['Trust and autonomy', 'Fairness and ethics']
 +++
 
 > "Humans or AI, we all make mistakes, and we learn." -- Det. Christopher "Chris" Raven
