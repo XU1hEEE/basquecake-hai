@@ -32,12 +32,12 @@ function addPost(dir, slug, title, extra) {
     `+++\ndate = '2026-01-01'\ntitle = '${title}'\n${extra}\n+++\n\nBody.\n`);
 }
 
-test('real content gives 7 topics, 15 pieces and 25 links that all resolve', () => {
+test('real content gives 8 topics, 25 pieces and 35 links that all resolve', () => {
   const { out, html } = build();
   const { topics, pieces } = mapData(html);
-  assert.equal(topics.length, 7);
-  assert.equal(pieces.length, 15);
-  assert.equal(pieces.flatMap((p) => p.topics).length, 25);
+  assert.equal(topics.length, 8);
+  assert.equal(pieces.length, 25);
+  assert.equal(pieces.flatMap((p) => p.topics).length, 35);
   const ids = new Set(topics.map((t) => t.id));
   for (const p of pieces) for (const id of p.topics) assert.ok(ids.has(id), id);
   for (const t of topics) {
@@ -57,7 +57,7 @@ test('drafts and untagged pieces stay off the map; awkward titles survive', () =
   const awkward = 'Why </script> & "quotes" matter';
   addPost(dir, 'awkward', awkward, "tags = ['Generative AI']");
   const titles = mapData(build(dir).html).pieces.map((p) => p.title);
-  assert.equal(titles.length, 16);
+  assert.equal(titles.length, 26);
   assert.ok(titles.includes(awkward));
 });
 

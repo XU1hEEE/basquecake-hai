@@ -1,7 +1,7 @@
 +++
 date = '2026-04-20T10:01:52-08:00'
 draft = false
-title = 'L4: Feature Visualization & Engineering'
+title = 'ECE 203A L4: Feature Visualization & Engineering'
 tags = ['Data and visualization']
 +++
 

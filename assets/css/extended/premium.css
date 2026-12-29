@@ -600,3 +600,10 @@ html:not([data-theme="dark"]) .post-content .chroma .lnt {
     font-size: 96px;
   }
 }
+
+.post-content .katex:has(> math[display="block"]) {
+  display: block;
+  overflow-x: auto;
+  padding-block: 0.5em;
+  margin-block: 1em;
+}

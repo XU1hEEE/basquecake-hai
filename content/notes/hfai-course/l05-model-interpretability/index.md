@@ -2,7 +2,7 @@
 +++
 date = '2026-05-18T10:01:52-08:00'
 draft = false
-title = 'L5: Model Interpretability'
+title = 'ECE 203A L5: Model Interpretability'
 tags = ['Trust and autonomy']
 +++
 

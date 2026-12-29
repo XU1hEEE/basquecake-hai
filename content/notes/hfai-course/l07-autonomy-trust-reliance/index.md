@@ -1,7 +1,7 @@
 +++
 date = '2026-05-20T10:01:52-08:00'
 draft = false
-title = 'L7: Autonomy, Trust & Reliance'
+title = 'ECE 203A L7: Autonomy, Trust & Reliance'
 tags = ['Trust and autonomy', 'Human-AI collaboration']
 +++
 

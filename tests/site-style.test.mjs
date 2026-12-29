@@ -28,7 +28,7 @@ const items = (html) => html.match(/<ol class="piece-list">[\s\S]*?<\/ol>/)[0].m
 
 test('Blog, Notes and Report use the homepage list, without cards or excerpts', () => {
   const page = build();
-  for (const [path, count] of [['posts', 6], ['notes', 8], ['report', 1]]) {
+  for (const [path, count] of [['posts', 6], ['notes', 10], ['report', 1]]) {
     const html = page(path);
     assert.equal(items(html).length, count, path);
     assert.doesNotMatch(html, /post-entry|entry-content/);
@@ -70,4 +70,19 @@ test('the menu says Reports and shows search as an icon with a readable name', (
   assert.match(menu, /href="[^"]*\/report\/"[^>]*>\s*<span\s*>Reports/);
   assert.match(menu, /href="[^"]*\/search\/"[^>]*>\s*<span\s*><svg[\s\S]*<\/svg><span class="visually-hidden">Search\s*<\/span>/);
   assert.match(page('report'), /<h1>Reports<\/h1>/);
+});
+
+test('Notes lists both courses and renders the weekly equations as MathML', () => {
+  const page = build();
+  const notes = page('notes');
+  assert.match(notes, /href="\/notes\/page\/2\/"/);
+  const earlier = items(page('notes/page/2'));
+  assert.equal(earlier.length, 8);
+  for (const entry of earlier) assert.match(entry, /\/notes\/hfai-course\//);
+  for (const entry of items(notes)) {
+    const [, path] = entry.match(/href="\/(notes\/cs264a-course\/[^/]+)\/"/);
+    const lecture = page(path);
+    assert.match(lecture, /<math\b/);
+    assert.doesNotMatch(lecture, /<merror|\\\[|\\\(/);
+  }
 });
