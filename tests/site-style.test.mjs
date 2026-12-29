@@ -63,3 +63,11 @@ test('pieces without topics or a date, and awkward titles, are shown cleanly', (
   assert.doesNotMatch(list.find((li) => li.includes('No date')), /0001|piece-meta/);
   assert.ok(list.some((li) => li.includes('Why &lt;b&gt; &amp; &#34;quotes&#34; matter')));
 });
+
+test('the menu says Reports and shows search as an icon with a readable name', () => {
+  const page = build();
+  const menu = page('.').match(/<ul id="menu">[\s\S]*?<\/ul>/)[0];
+  assert.match(menu, /href="[^"]*\/report\/"[^>]*>\s*<span\s*>Reports/);
+  assert.match(menu, /href="[^"]*\/search\/"[^>]*>\s*<span\s*><svg[\s\S]*<\/svg><span class="visually-hidden">Search\s*<\/span>/);
+  assert.match(page('report'), /<h1>Reports<\/h1>/);
+});

@@ -55,13 +55,16 @@ theme = 'PaperMod'
     weight = 20
 
   [[menus.main]]
-    name = "Report"
+    name = "Reports"
     pageRef = "/report"
     weight = 25
 
   [[menus.main]]
     name = "Search"
-    pageRef = "/search" 
+    # Show an icon. The name stays for screen readers and the tooltip.
+    pre = '<svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="visually-hidden">'
+    post = '</span>'
+    pageRef = "/search"
     weight = 30
 
 [outputs]
